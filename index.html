@@ -22,6 +22,7 @@
       <a href="#tentang">Tentang</a>
     </nav>
     <div class="header-actions">
+      <button class="icon-button" id="search-toggle" type="button" aria-label="Buka pencarian" aria-expanded="false" title="Cari">⌕</button>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">◐</button>
       <button class="menu-button" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
     </div>
@@ -39,26 +40,21 @@
     </section>
 
     <section class="catalog" id="koleksi">
-      <div class="section-heading">
-       
+      <div class="search-panel" id="search-panel" hidden>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Cari judul atau pengarang..." autocomplete="off"></label>
+      </div>
+      <div class="category-toolbar">
+        <div class="category-row" id="kategori" aria-label="Filter kategori">
+          <button class="category-chip active" data-category="Semua" type="button">Semua</button>
+          <button class="category-chip" data-category="Fikih" type="button">Fikih</button>
+          <button class="category-chip" data-category="Nahwu" type="button">Nahwu</button>
+          <button class="category-chip" data-category="Sharaf" type="button">Sharaf</button>
+          <button class="category-chip" data-category="Aqidah" type="button">Aqidah</button>
+          <button class="category-chip" data-category="Tafsir" type="button">Tafsir</button>
+          <button class="category-chip" data-category="Hadis" type="button">Hadis</button>
+        </div>
         <span class="result-count" id="result-count"></span>
       </div>
-
-      <div class="toolbar">
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Cari judul atau pengarang..." autocomplete="off"></label>
-        <button class="filter-button" id="filter-toggle" type="button" aria-expanded="false">☷ <span>Filter</span></button>
-      </div>
-
-      <div class="category-row" id="kategori" aria-label="Filter kategori">
-        <button class="category-chip active" data-category="Semua" type="button">Semua</button>
-        <button class="category-chip" data-category="Fikih" type="button">Fikih</button>
-        <button class="category-chip" data-category="Nahwu" type="button">Nahwu</button>
-        <button class="category-chip" data-category="Sharaf" type="button">Sharaf</button>
-        <button class="category-chip" data-category="Aqidah" type="button">Aqidah</button>
-        <button class="category-chip" data-category="Tafsir" type="button">Tafsir</button>
-        <button class="category-chip" data-category="Hadis" type="button">Hadis</button>
-      </div>
-
       <div class="book-grid" id="book-grid" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" hidden>
         <span>⌕</span><h3>Kitab tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p>

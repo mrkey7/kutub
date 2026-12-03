@@ -79,3 +79,13 @@ body.light .book-cover{box-shadow:0 9px 22px #352b1d20}
 
 /* Mode landscape pada ponsel: enam kartu dalam satu baris. */
 @media (orientation:landscape) and (max-height:520px) and (max-width:1000px){.book-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px}.book-meta h3{font-size:10px}.book-meta p{font-size:9px}.book-category{font-size:8px;padding:3px 5px}}
+
+ 
+/* Ukuran kartu mengacu pada tampilan HP; layar lebih lebar menambah kolom, bukan memperbesar kartu. */
+:root{--book-card-width:clamp(88px,calc((100vw - 54px)/3),115px)}
+.book-grid{
+  grid-template-columns:repeat(auto-fill,minmax(var(--book-card-width),var(--book-card-width)));
+  justify-content:space-between;
+}
+.cover-arabic{font-size:25px}
+.cover-title{font-size:14px}

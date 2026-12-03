@@ -57,10 +57,14 @@
     render();
   }));
   search.addEventListener("input", render);
-  const filterToggle = document.getElementById("filter-toggle");
-  filterToggle.addEventListener("click", () => {
-    const collapsed = document.getElementById("kategori").classList.toggle("collapsed");
-    filterToggle.setAttribute("aria-expanded", String(!collapsed));
+  const searchToggle = document.getElementById("search-toggle");
+  const searchPanel = document.getElementById("search-panel");
+  searchToggle.addEventListener("click", () => {
+    const open = searchPanel.hidden;
+    searchPanel.hidden = !open;
+    searchToggle.setAttribute("aria-expanded", String(open));
+    searchToggle.setAttribute("aria-label", open ? "Tutup pencarian" : "Buka pencarian");
+    if (open) search.focus();
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();

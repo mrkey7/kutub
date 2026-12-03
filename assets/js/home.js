@@ -19,7 +19,7 @@
     aboutBlock.hidden = !settings.showAbout;
     if (aboutLink) aboutLink.hidden = !settings.showAbout;
   }
-  const grid = document.getElementById("book-grid");
+  const grid = document.getElementById("koleksi");
   const search = document.getElementById("book-search");
   const count = document.getElementById("result-count");
   const empty = document.getElementById("empty-state");

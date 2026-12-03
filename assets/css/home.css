@@ -89,3 +89,6 @@ body.light .book-cover{box-shadow:0 9px 22px #352b1d20}
 }
 .cover-arabic{font-size:25px}
 .cover-title{font-size:14px}
+
+/* Hormati atribut hidden pada blok yang memiliki aturan display sendiri. */
+[hidden]{display:none!important}

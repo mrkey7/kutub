@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="KUTUB — katalog dan ruang baca kitab digital.">
+  <title>KUTUB — Perpustakaan Kitab Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/books.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KUTUB beranda"><span class="brand-mark">ك</span><span>KUTUB</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a class="active" href="#koleksi">Koleksi</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">◐</button>
+      <button class="menu-button" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="tentang">
+      <div class="intro-copy">
+        <p class="eyebrow">RUANG LITERASI ISLAM</p>
+        <h1>Menjelajahi khazanah<br><em>keilmuan Islam.</em></h1>
+        <p class="intro-text">Temukan kitab, telusuri bab, dan baca kembali warisan keilmuan dalam satu ruang digital.</p>
+        <a class="text-link" href="#koleksi">Jelajahi koleksi <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="intro-ornament" aria-hidden="true"><span>كُتُب</span><i></i></div>
+    </section>
+
+    <section class="catalog" id="koleksi">
+      <div class="section-heading">
+        <div><p class="eyebrow">PERPUSTAKAAN</p><h2>Jelajahi kitab</h2></div>
+        <span class="result-count" id="result-count"></span>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Cari judul atau pengarang..." autocomplete="off"></label>
+        <button class="filter-button" id="filter-toggle" type="button" aria-expanded="false">☷ <span>Filter</span></button>
+      </div>
+
+      <div class="category-row" id="kategori" aria-label="Filter kategori">
+        <button class="category-chip active" data-category="Semua" type="button">Semua</button>
+        <button class="category-chip" data-category="Fikih" type="button">Fikih</button>
+        <button class="category-chip" data-category="Nahwu" type="button">Nahwu</button>
+        <button class="category-chip" data-category="Sharaf" type="button">Sharaf</button>
+        <button class="category-chip" data-category="Aqidah" type="button">Aqidah</button>
+        <button class="category-chip" data-category="Tafsir" type="button">Tafsir</button>
+        <button class="category-chip" data-category="Hadis" type="button">Hadis</button>
+      </div>
+
+      <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span>⌕</span><h3>Kitab tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span class="footer-brand">KUTUB</span><span>Ruang digital untuk khazanah kitab.</span><span>© <span id="year"></span></span></footer>
+</body>
+</html>

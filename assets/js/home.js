@@ -1,5 +1,24 @@
 (() => {
   const books = window.KUTUB_BOOKS || [];
+  const defaultSettings = { showAbout: true };
+
+  async function loadSettings() {
+    try {
+      const response = await fetch("assets/data/settings.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return { ...defaultSettings, ...await response.json() };
+    } catch (error) {
+      console.warn("Pengaturan KUTUB gagal dimuat; menggunakan nilai bawaan.", error);
+      return defaultSettings;
+    }
+  }
+
+  function applySettings(settings) {
+    const aboutBlock = document.getElementById("tentang");
+    const aboutLink = [...document.querySelectorAll(".main-nav a")].find(link => link.getAttribute("href") === "#tentang");
+    aboutBlock.hidden = !settings.showAbout;
+    if (aboutLink) aboutLink.hidden = !settings.showAbout;
+  }
   const grid = document.getElementById("book-grid");
   const search = document.getElementById("book-search");
   const count = document.getElementById("result-count");
@@ -55,5 +74,8 @@
     const open = document.querySelector(".main-nav").classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(open));
   });
-  render();
+  loadSettings().then(settings => {
+    applySettings(settings);
+    render();
+  });
 })();

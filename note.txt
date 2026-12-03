@@ -1,0 +1,29 @@
+KUTUB
+│
+├── 01. SOURCE
+│   └── Dokumentasi sumber kitab
+│
+├── 02. DATA
+│   ├── Struktur kitab
+│   ├── Bab dan fasal
+│   ├── Naskah Arab
+│   ├── Terjemah
+│   └── Metadata
+│
+├── 03. PROCESSOR
+│   ├── Import data
+│   ├── Validasi
+│   ├── Konversi
+│   └── Export JSON
+│
+├── 04. ENGINE
+│   ├── Data loader
+│   ├── Text renderer
+│   ├── Search engine
+│   └── Navigation
+│
+└── 05. READER
+    ├── Pembaca kitab
+    ├── Tampilan hybrid
+    ├── Navigasi bab
+    └── Pengaturan tampilan

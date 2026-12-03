@@ -38,6 +38,11 @@
     render();
   }));
   search.addEventListener("input", render);
+  const filterToggle = document.getElementById("filter-toggle");
+  filterToggle.addEventListener("click", () => {
+    const collapsed = document.getElementById("kategori").classList.toggle("collapsed");
+    filterToggle.setAttribute("aria-expanded", String(!collapsed));
+  });
 
   document.getElementById("year").textContent = new Date().getFullYear();
   const themeToggle = document.getElementById("theme-toggle");
